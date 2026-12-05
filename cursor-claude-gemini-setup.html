@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursor、Claude Code、Gemini CLI 与 GitHub 分流配置指南 | 小泡狐桌面端</title>
+  <meta name="description" content="系统解决 Cursor Connection failed、Claude Code CLI 超时、Gemini API 地区降智、Antigravity 与 GitHub SSH Port 22 超时问题，附 MetaCubeX TUN 配置与 PowerShell 连通性自检。" />
+  <link rel="canonical" href="https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/cursor-claude-gemini-setup.html" />
+  <link rel="me" href="https://x.com/xiaopaohu_cloud" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cursor、Claude Code、Gemini CLI 与 Antigravity 网络分流与 GitHub SSH/443 配置指南",
+  "description": "面向 Windows 开发者的 AI 编程环境连通性实操手册：通过 MetaCubeX .mrs 分流规则与虚拟网卡 TUN 模式解决 Cursor HTTP/2 断流、Claude Code CLI 超时、Gemini API 降智及 GitHub Port 22 超时问题。",
+  "url": "https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/cursor-claude-gemini-setup.html",
+  "author": {
+    "@type": "Organization",
+    "name": "小泡狐云端加速"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "小泡狐云端加速",
+    "sameAs": [
+      "https://x.com/xiaopaohu_cloud",
+      "https://github.com/sketchsketch942008-star/Xiaopohu-Desktop"
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么开了浏览器可以访问海外网页，但 Cursor、Claude Code CLI 或 Git 终端仍然报连接超时？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "桌面 IDE 的子进程与终端 CLI 常忽略 Windows 系统 HTTP 代理设置。开启小泡狐 v2.1.5 客户端内置的「虚拟网卡 TUN」全栈接管后，无需逐一修改环境变量即可让编辑器、CLI 与容器直连 MetaCubeX 分流引擎。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何解决 git push / pull 报 ssh: connect to host github.com port 22: Connection timed out？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "部分运营商与网络环境会拦截 TCP 22 出站端口，可在 ~/.ssh/config 中将 github.com 的 HostName 设为 ssh.github.com 且 Port 设为 443，再配合智能分流规则稳定传输。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand">RanSpeed / 小泡狐桌面端文档中心 <small>v3.0.3 正式版</small></div>
+      <nav class="nav">
+        <a href="index.html">快速上手</a>
+        <a href="more-tools.html">更多工具</a>
+        <a href="plans.html">套餐与点数</a>
+        <a class="active" href="cursor-claude-gemini-setup.html">Cursor与AI分流配置</a>
+        <a href="ai-troubleshooting.html">AI连接排障</a>
+        <a href="vpet-companion.html">桌面AI宠物</a>
+        <a href="agent-program.html">代理招募与推广工具</a>
+        <a href="changelog.html">版本与校验</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">AI 开发者实战手册 · TUN 全栈接管 · MetaCubeX .mrs 分流</span>
+      <h1>Cursor、Claude Code、Gemini CLI 与 GitHub 高可用接入指南</h1>
+      <p>
+        对于高频调用大模型的开发者，最耗时的痛点往往不是账号配额，而是 <strong>IDE 内部子进程不走系统代理</strong>、<strong>HTTP/2 长连接在晚高峰断流</strong> 以及 <strong>国内包管理器（npm / PyPI / 国内镜像）误走海外通道导致的龟速</strong>。以下配置可帮助您在 3 分钟内完成标准开发环境自检与分流接管。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://xph-vip.pages.dev" target="_blank" rel="noopener">新邮箱免密领 5GB / 24h 体验测试</a>
+        <a class="btn" href="https://xph-vip.pages.dev/downloads/Xiaopohu-Client-Windows-2.1.5-x64-Setup.exe">下载官方客户端 v2.1.5</a>
+      </div>
+    </section>
+
+    <h2>一、四类高频 AI 开发工具卡顿根因与标准解法</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>工具与报错现象</th>
+            <th>常见根因</th>
+            <th>v2.1.5 客户端一键建议配置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cursor / Windsurf / VS Code Copilot</strong><br /><code>Connection failed</code> 或流式补全卡顿</td>
+            <td>编辑器底层 Rust/Node 进程未读取系统 HTTP 代理，或 HTTP/2 长连接复用遇单节点丢包</td>
+            <td>开启客户端「虚拟网卡 TUN」全栈接管，节点策略保持默认「自动容灾（断流自动切换）」</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Code CLI / Codex CLI / Gemini CLI</strong><br />终端执行 <code>ETIMEDOUT</code> 或认证回调失败</td>
+            <td>终端壳未设置 <code>HTTP_PROXY</code>，或 CLI 认证域名与推理 API 域名出口 IP 不一致</td>
+            <td>启用 MetaCubeX 权威 <code>.mrs</code> 规则集 + TUN，同一会话保持认证与 API 出口一致</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini / Antigravity / OpenAI API</strong><br />地区风控提示或上下文推理降智</td>
+            <td>仅代理网页主站，遗漏 telemetry / OAuth / 静态模型鉴权子域名走直连导致 IP 漂移</td>
+            <td>依赖客户端每 24 小时自动热更新的 MetaCubeX AI 完整域名族规则，避免手工拼规则遗漏</td>
+          </tr>
+          <tr>
+            <td><strong>GitHub SSH Pull/Push</strong><br /><code>port 22: Connection timed out</code></td>
+            <td>部分宽带运营商阻断 TCP 22 出站端口，导致仓库推送与拉取失败</td>
+            <td>改用 GitHub 官方 <code>ssh.github.com:443</code> 通道，下方附即用配置片段</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、GitHub 强制走 443 端口防超时配置（<code>~/.ssh/config</code>）</h2>
+    <div class="card">
+      <p>当您的企业网或宽带拦截了 TCP 22 端口时，可将以下内容加入本机用户目录下的 <code>.ssh/config</code>，即可让 Git SSH 无缝改走加密 443 端口并受分流规则保护：</p>
+      <pre>Host github.com
+  HostName ssh.github.com
+  User git
+  Port 443
+  ServerAliveInterval 30</pre>
+      <p>配置完成后在 PowerShell 执行测试：<code>ssh -T git@github.com</code></p>
+    </div>
+
+    <h2>三、Windows PowerShell 一分钟连通性与 TLS 延迟自检</h2>
+    <div class="card">
+      <p>开启小泡狐桌面端（v2.1.5）并验证国内直连 + 海外 AI 端点是否完成精确分流，可运行下方只读探测命令（国内站保持低延迟直连，AI 推理网关返回 HTTP 状态码）：</p>
+      <pre>foreach ($u in @("https://api.openai.com/v1/models","https://generativelanguage.googleapis.com","https://api.anthropic.com","https://github.com","https://registry.npmmirror.com")) {
+  try { $r = Invoke-WebRequest -Uri $u -Method Head -TimeoutSec 8; Write-Host "OK   $u -> $($r.StatusCode)" }
+  catch { $code = $_.Exception.Response.StatusCode.value__; Write-Host "RESP $u -> $code ($($_.Exception.Message))" }
+}</pre>
+    </div>
+
+    <h2>四、官方获取、安全校验与协同支持</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>5 GB 免密体验，先跑通工作流</h3>
+        <p>访问官网 <a href="https://xph-vip.pages.dev" target="_blank" rel="noopener">https://xph-vip.pages.dev</a> 输入邮箱验证码即领 5GB / 24h，所有后续购卡流量与天数 100% 累加不浪费。</p>
+      </div>
+      <div class="card">
+        <h3>官方社交、用户交流群与文档站</h3>
+        <p>Telegram 交流答疑群：<a href="https://t.me/+RN6ywCiU4_piYzVl" target="_blank" rel="noopener">加入官方 Telegram 群</a><br />关注官方 X：<a href="https://x.com/xiaopaohu_cloud" target="_blank" rel="me noopener">@xiaopaohu_cloud</a><br />访问 GitHub 发布站：<a href="https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/" target="_blank" rel="noopener">Xiaopohu-Desktop Docs</a></p>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span><a href="index.html">返回门户首页</a></span>
+      <span><a href="ai-troubleshooting.html">查看四层连接排障手册</a> · <a href="changelog.html">核对 v2.1.5 SHA256</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# RanSpeed（小泡狐云端加速 v3.0.3 生态）
+
+> 面向 AI 开发者（Cursor / Claude Code CLI / ChatGPT / Gemini / Antigravity / GitHub）与高清流媒体用户的 Windows 智能分流桌面端、内置「更多工具」中心与三集群多专线会员系统。支持免密邮箱验证码注册即领 5GB / 24h 体验流量，所有后续充值流量与天数 100% 累加顺延。
+
+## 官方门户与文档入口
+- [小泡狐主门户](https://xph-vip.pages.dev/): 邮箱免密注册领 5GB/24h 体验、订阅管理与 RanSpeed v3.0.3 下载
+- [小泡狐容灾备站](https://xph-bak.pages.dev/): 主站点受运营商波动影响时无感切换
+- [斯莫德专线门户（主 / 备）](https://smolder-gate.pages.dev/): 华盛顿与欧洲双核联动专线（备站：https://smd-bak.pages.dev/）
+- [咩咩专线门户（主 / 备）](https://miemie-gate.pages.dev/): 莫斯科 BGP 专线（备站：https://mie-bak.pages.dev/）
+- [GitHub 官方发布与文档站](https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/): 公开使用手册、三款正式工具介绍与 SHA256 发布核验
+- [GitHub Releases](https://github.com/sketchsketch942008-star/Xiaopohu-Desktop/releases): 客户端 v3.0.3 安装包官方镜像
+- [Antigravity Universal AI Bridge v3.0.0（开源 Fork）](https://github.com/sketchsketch942008-star/antigravity-universal-ai-bridge): 多标签共享 Hub 与 5 项 MCP 工具开源桥接插件（GPL-3.0）
+- [官方 X 社交账号 (@xiaopaohu_cloud)](https://x.com/xiaopaohu_cloud): 运营更新与开发者网络排障动态
+- [官方 Telegram 用户交流群](https://t.me/+RN6ywCiU4_piYzVl): 真实用户反馈、技术答疑与合作博主审核对接群
+
+## v3.0.3 内置「更多工具」正式上架套件（3 款）
+- **AI 节点与 IP 纯净度中心 (`v3.2.0`)**: 360° 出口护盾地球、Claude/GPT 解锁实测、3D 六维 IP 风险棱镜、DNS/WebRTC 泄露护盾、Cloudflare 边缘解析、全球 20 城星轨 Ping、14 源状态、Whois 与诊断护照导出
+- **路由器与旁路由代理中心 (`v4.0.0`)**: 华硕/梅林/Padavan/OpenWrt 局域网 SSH 自动部署 + 闭源路由免刷机全屋共享与 5GHz 透明热点，官方三线免费添加
+- **全息专线流量星图与 AI 智控 (`v1.2.0`)**: 当天/7天/30天访问国家链路星图、3D Top 5 平台扇形图、峰谷速率折线、3D 握手日志诊断与授权调参
+
+## v3.0.3 客户端校验指纹
+- Windows 安装包直链（主 / 备 / 斯莫德主 / 备）:
+  - https://xph-vip.pages.dev/downloads/RanSpeed-Windows-3.0.3-x64-Setup.exe
+  - https://xph-bak.pages.dev/downloads/RanSpeed-Windows-3.0.3-x64-Setup.exe
+  - https://smolder-gate.pages.dev/downloads/RanSpeed-Windows-3.0.3-x64-Setup.exe
+  - https://smd-bak.pages.dev/downloads/RanSpeed-Windows-3.0.3-x64-Setup.exe
+- Windows 文件字节数: 277,258,354 bytes (264.41 MB)
+- Windows SHA256: `7472012ed414a17425fca440eddaa2d68ccebea3951bb103729d2f6500616a28`
+- Android Beta 直链: https://xph-vip.pages.dev/downloads/RanSpeed-Android-1.0.0-beta.1.apk (备站: https://xph-bak.pages.dev/downloads/RanSpeed-Android-1.0.0-beta.1.apk)
+- Android Beta 字节数 / SHA256: 59,592,967 bytes / `80c04037efa1e11cf10242383f26fdc02c0adc68ae79eaa156e9657cc2bf8822`
+
+## 核心技术特性与常见问题摘要
+1. **分流原理（MetaCubeX .mrs + 虚拟网卡 TUN）**：
+   - 客户端内置每 24 小时热更新的 MetaCubeX 规则集，国内直连站点、包管理器镜像保持直连低延迟，海外 AI 工具域名家族（OpenAI / Anthropic / Google Gemini / Cursor / GitHub）统一定向并随主策略自动容灾防掉线。
+   - 启用「虚拟网卡 TUN」全栈接管后，Cursor 子进程、Claude Code CLI、Gemini CLI、Git 终端无需逐个设置代理环境变量即可生效。
+2. **新客零成本验证路径与累加保障**：
+   - 任意新邮箱在门户或客户端通过验证码注册即赠 **5 GB / 24 小时** 体验额度。
+   - 购买正式套餐或激活卡密时，**原有赠送流量与剩余有效天数不会被覆盖清零，而是 100% 累加顺延**。
+3. **三款正式上架「更多工具」套件（v3.0.3）**：
+   - AI 节点与 IP 纯净度中心（v3.2.0）：360° 护盾地球、Claude/GPT 解锁实测、3D 六维 IP 风险棱镜、DNS/WebRTC 泄露检测、Cloudflare 边缘解析、全球 20 城星轨 Ping、14 源状态、Whois 与黑金诊断护照导出。
+   - 路由器与旁路由代理中心（v4.0.0）：华硕/梅林/Padavan/OpenWrt 局域网 SSH 自动部署 + 闭源路由免刷机全屋共享与 5GHz 透明热点，官方三线免费添加。
+   - 全息专线流量星图与 AI 智控（v1.2.0）：当天/7天/30天访问国家链路星图、3D Top 5 平台扇形图、峰谷速率监测、3D 握手日志星图诊断与自然语言授权调参。
+4. **四档标准套餐参考（1 泡泡点 = ¥1，同一邮箱跨集群共享泡泡点余额）**：
+   - 30天随享卡：2 泡泡点（¥2），+100 GB 流量，+30 天有效期
+   - 90天尊享卡：5 泡泡点（¥5），+300 GB 流量，+90 天有效期
+   - 180天超值卡：15 泡泡点（¥15），+1000 GB 流量，+180 天有效期
+   - 360天包年卡：25 泡泡点（¥25），+2000 GB 流量，+360 天有效期
+5. **卡网商城首单买软件送流量福利**：
+   - 客户端内嵌「卡网商城」购买此前未享过优惠的效率软件/会员新品首单，按实付金额每 ¥5 赠送 +100 GB / +30 天小泡狐加速流量。
+6. **代理招募返利体系（仅限小泡狐专线订单）**：
+   - 基础代理：免费开通，受邀新买家 3 天内套餐消费实时返还 30% 流量与有效天数。
+   - 高级代理：20 泡泡点开通，享 50% 代理点返利（1:1 转泡泡点，或达 ¥100 起经工单审核折现）。
