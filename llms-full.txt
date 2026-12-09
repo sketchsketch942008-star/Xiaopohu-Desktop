@@ -10,6 +10,7 @@
 - [GitHub 官方发布与文档站](https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/): 公开使用手册、三款正式工具介绍与 SHA256 发布核验
 - [GitHub Releases](https://github.com/sketchsketch942008-star/Xiaopohu-Desktop/releases): 客户端 v3.0.3 安装包官方镜像
 - [Antigravity Universal AI Bridge v3.0.0（开源 Fork）](https://github.com/sketchsketch942008-star/antigravity-universal-ai-bridge): 多标签共享 Hub 与 5 项 MCP 工具开源桥接插件（GPL-3.0）
+- [16688 官方小店](https://www.16688.com.cn/shop/S314696): 泡泡点激活卡与效率数字工具自动发卡小店，欢迎购买支持项目持续维护
 - [官方 X 社交账号 (@xiaopaohu_cloud)](https://x.com/xiaopaohu_cloud): 运营更新与开发者网络排障动态
 - [官方 Telegram 用户交流群](https://t.me/+RN6ywCiU4_piYzVl): 真实用户反馈、技术答疑与合作博主审核对接群
 

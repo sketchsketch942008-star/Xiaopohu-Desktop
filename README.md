@@ -9,6 +9,8 @@
 
 > 安全说明：为保护基础设施稳定性与服务质量，本公开仓库仅承载官方门户入口导航、文档站页面、三款正式工具公开介绍与安装包校验清单，不包含客户端或服务端核心源码及任何私有服务器配置。
 
+> **支持我们 / 16688 官方小店**：如果 RanSpeed 与我们的开源工具帮到了你的日常开发与效率工作流，欢迎光临我们的 **16688 官方小店** 选购支持（泡泡点激活卡、常用 AI 与效率数字工具自动发卡）：[https://www.16688.com.cn/shop/S314696](https://www.16688.com.cn/shop/S314696)
+
 ---
 
 ## 官方入口与六大多通道下载
@@ -21,6 +23,7 @@
 | 斯莫德备站 | [https://smd-bak.pages.dev](https://smd-bak.pages.dev) | [RanSpeed-Windows-3.0.3-x64-Setup.exe](https://smd-bak.pages.dev/downloads/RanSpeed-Windows-3.0.3-x64-Setup.exe) |
 | 咩咩云主站 / 备站 | [miemie-gate](https://miemie-gate.pages.dev) / [mie-bak](https://mie-bak.pages.dev) | 门户已更新 v3.0.3 官方下载入口 |
 | GitHub Pages 文档站 | [https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/](https://sketchsketch942008-star.github.io/Xiaopohu-Desktop/) | 套餐对比、三款工具展示、AI 排障与校验中心 |
+| 16688 官方小店 | [https://www.16688.com.cn/shop/S314696](https://www.16688.com.cn/shop/S314696) | 官方自动发卡小店，欢迎选购支持项目持续维护 |
 
 ---
 
